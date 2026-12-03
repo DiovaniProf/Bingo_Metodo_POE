@@ -1,4 +1,14 @@
-# Bingo Inteligente V9.1 — Upload e Sincronização — Experiência Visual e Usabilidade
+## V9.2 — Correção do aviso "Biblioteca Excel não encontrada"
+
+- O leitor Excel (JSZip 3.10.1) agora está **incorporado no `index.html`**. A importação XLSX/XLSM **não depende da pasta `vendor`**, mesmo quando a página estiver hospedada no GitHub Pages. A pasta `vendor` continua incluída para manter a estrutura esperada do repositório, com a licença da biblioteca.
+- O restante do jogo mantém os arquivos diretamente na raiz, exceto as pastas `modelos` e `vendor`.
+- Não remova `logic.js`, `app.js`, `v9.js` nem as folhas CSS da raiz.
+- Para atualizar no GitHub Pages, substitua **o arquivo `index.html` da raiz** e o `logic.js` (ou todos os arquivos do pacote). Depois, recarregue a página usando **Ctrl+Shift+R**.
+- Se o site estiver em um repositório de projeto (`...github.io/NOME/`), abra a URL correspondente ao repositório, e não uma cópia antiga.
+- Teste: importe `modelos/Estados_e_Capitais_15_Pares_10_Participantes.xlsx` no upload de **matriz**; o painel deve mostrar 30 pedras e 10 participantes.
+- Macro VBA em XLSM nunca é executada. O formato antigo `.xls` continua fora do escopo.
+
+# Bingo Inteligente V9.2 — Excel integrado e Upload — Experiência Visual e Usabilidade
 
 **Principais melhorias:**
 

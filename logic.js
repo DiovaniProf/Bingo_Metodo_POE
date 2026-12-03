@@ -147,7 +147,7 @@ function excelPath(rootPath,relative){
  return parts.join('/');
 }
 async function parseXLSX(arrayBuffer,filename=''){
- if(typeof JSZip==='undefined')throw new Error('Biblioteca Excel não encontrada. Verifique a pasta vendor.');
+ if(typeof JSZip==='undefined')throw new Error('O leitor Excel integrado não foi inicializado. Atualize o arquivo index.html com a versão V9.2.');
  const bytes=new Uint8Array(arrayBuffer);
  if(bytes.length<4||bytes[0]!==0x50||bytes[1]!==0x4B)
   throw new Error('Arquivo Excel inválido: não é uma pasta de trabalho XLSX/XLSM (formato ZIP/OOXML).');
