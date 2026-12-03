@@ -1,33 +1,49 @@
-# Bingo Inteligente V9.3 — Demonstração visual para professores
+## V9.2 — Correção do aviso "Biblioteca Excel não encontrada"
 
-Esta atualização **preserva integralmente** os arquivos de lógica, os recursos e a interface do Bingo Inteligente V9.2. As duas telas de abertura foram acrescentadas isoladamente em `demo.css` e `demo.js`.
+- O leitor Excel (JSZip 3.10.1) agora está **incorporado no `index.html`**. A importação XLSX/XLSM **não depende da pasta `vendor`**, mesmo quando a página estiver hospedada no GitHub Pages. A pasta `vendor` continua incluída para manter a estrutura esperada do repositório, com a licença da biblioteca.
+- O restante do jogo mantém os arquivos diretamente na raiz, exceto as pastas `modelos` e `vendor`.
+- Não remova `logic.js`, `app.js`, `v9.js` nem as folhas CSS da raiz.
+- Para atualizar no GitHub Pages, substitua **o arquivo `index.html` da raiz** e o `logic.js` (ou todos os arquivos do pacote). Depois, recarregue a página usando **Ctrl+Shift+R**.
+- Se o site estiver em um repositório de projeto (`...github.io/NOME/`), abra a URL correspondente ao repositório, e não uma cópia antiga.
+- Teste: importe `modelos/Estados_e_Capitais_15_Pares_10_Participantes.xlsx` no upload de **matriz**; o painel deve mostrar 30 pedras e 10 participantes.
+- Macro VBA em XLSM nunca é executada. O formato antigo `.xls` continua fora do escopo.
 
-## Sequência na primeira pedra de cada partida
+# Bingo Inteligente V9.2 — Excel integrado e Upload — Experiência Visual e Usabilidade
 
-1. Clicar em **SORTEAR PEDRA** (ou **SORTEAR** na projeção) mostra *A Noite Estrelada* em tela cheia (16:9). Pergunta: **Qual é o nome desta obra e quem é seu artista?**
-2. Clicar em **PRÓXIMO: MAPA DO ESTADO** mostra o mapa vetorial do Paraná (16:9), produzido pelo próprio JavaScript em SVG. Pergunta: **Qual estado brasileiro está representado neste mapa?**
-3. Clicar em **INICIAR SORTEIO NORMAL** fecha a apresentação e faz o **primeiro sorteio real**. A partir daí, todos os sorteios seguem normalmente, sem exibir outras imagens.
+**Principais melhorias:**
 
-As duas telas são **desafios introdutórios, não pedras do bingo**: não entram no histórico, não alteram resultados ou barras de progresso, não contam na classificação, não mudam os modos individual e vinculado.
+- Os botões SORTEAR e REINICIAR aparecem lado a lado, logo acima da matriz no painel normal.
+- A palavra inteira permanece junta nas células, com ajuste responsivo da fonte; expressões podem quebrar entre palavras.
+- Paleta preserva azul (disponível), verde (sorteada) e amarelo (última), com contraste e destaque de borda na última pedra.
+- Escolha **Professor / Aluno** no topo do painel: Professor mostra todo o gerenciamento; Aluno apresenta o foco na cartela, sem informações administrativas.
+- Indicadores superiores mais compactos e ranking de leitura mais clara.
+- No gerenciamento em tela cheia: guia de cinco etapas Importar → Configurar → Conferir → Sortear → Projetar.
+- Avisos de capacidade quando as dimensões escolhidas exigem linhas extras.
+- Cartelas sincronizadas via planilha da matriz são corretamente identificadas, mesmo sem upload separado.
+- Mantém o sorteio vinculado, o histórico, o aviso de vencedores, os empates e as importações XLSX, XLSM e CSV.
 
-O botão **Pular demonstração** fecha a apresentação sem sortear nenhuma pedra. Uma nova partida reiniciada apresenta os desafios novamente. Se uma partida já tiver sorteios realizados, a introdução é ignorada.
+## Como usar
 
-## Como publicar no GitHub Pages
+1. Abra `index.html` no Chrome ou Edge. Não depende de servidor nem de Internet.
+2. Clique em **Tela cheia** no upload da matriz ou cartelas para abrir o gerenciamento.
+3. Importe a matriz XLSX/XLSM (ou CSV simples). Confira as cartelas na etapa 3.
+4. Escolha tamanho e organização da matriz e use **Sortear** ou **Projetar**.
+5. Use **Aluno** no topo para uma visualização limpa e **Professor** para recuperar os controles.
 
-Coloque na **raiz do repositório** os arquivos `index.html`, todos os `.css` e `.js`, este `LEIA-ME.md` e a imagem JPG `Noite_Estrelada_Van_Gogh_Recriacao_Fiel_16x9.jpg`.
+**Atenção:** XLSM é lido apenas como dados; macros VBA não são executadas. CSV contém somente uma tabela por arquivo. O modo de visualização não altera a ordem do sorteio.
 
-As **únicas pastas** que permanecem na raiz são `modelos/` e `vendor/`. Não crie outra pasta envolvendo os arquivos. O `index.html` referencia `demo.css`, `demo.js` e o JPG pelo nome, na mesma pasta.
+## Estrutura do pacote
 
-Depois de publicar, atualize o navegador com **Ctrl+Shift+R** para descartar arquivos antigos em cache.
+- index.html, styles.css, fullscreen.css, winners.css, management.css, v9.css
+- app.js, logic.js, v9.js, vendor/jszip.min.js (licença incluída)
+- modelos de planilhas e arquivos demonstrativos
+- Versão HTML único separada para abertura direta no navegador.
 
-## Técnica e fontes
 
-- V9.2 original: importa XLSX/XLSM/CSV, calcula progresso, exibe matriz/participantes, realiza sorteios vinculados e anuncia vencedores. Esses recursos continuam intactos.
-- `demo.js` controla somente a abertura das duas telas de demonstração, usando eventos de captura nos botões de sorteio.
-- `demo.css` contém exclusivamente os estilos das telas introdutórias, com projeção responsiva 16:9.
-- A pintura é **recriação digital** próxima da obra de Vincent van Gogh, e não uma reprodução fotográfica do original.
-- O contorno do Paraná foi simplificado a partir de dados de limites estaduais de fonte IBGE, disponibilizados pelo projeto aberto [br-geojson](https://github.com/henriquemalvar/br-geojson) (CC0). O mapa é SVG gerado no navegador, **não um JPG adicional**.
-
-## Verificação
-
-Testes em Chromium: primeiro desafio, segundo desafio, primeiro sorteio, sorteios subsequentes, importação de planilha XLSX com 30 pedras e 10 cartelas, modo de projeção em tela cheia, reinício e pular demonstração. Não ocorreram erros JavaScript nos testes.
+## V9.1 — Correções de importação e orientação
+- O arquivo completo **Cartelas_10_Participantes_Preenchidas_Sem_Repeticao.xlsx** contém Matriz, Dicionário e Digitação: pode ser selecionado em qualquer upload, carregando 30 pedras e 10 cartelas simultaneamente.
+- A planilha **Matriz_15_Estados_e_Capitais_Bingo.xlsx** contém só a matriz; depois, importe as cartelas separadamente.
+- Quando um arquivo só de cartelas for inserido na área da matriz, a aplicação identifica o tipo: se corresponder à matriz atual importa somente as cartelas; caso contrário explica qual matriz precisa ser carregada primeiro.
+- Falhas passam a deixar uma mensagem persistente no quadro do upload, mostrando o nome do arquivo e o motivo. A sessão anterior não é apagada em caso de erro.
+- Códigos gravados como números 1 a 9 no Excel são lidos como 01–09 (Excel e Google Planilhas podem retirar o zero inicial internamente).
+- Aceita XLSX, XLSM como dados e CSV. Não executa macros, não aceita XLS antigo.
